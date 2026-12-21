@@ -97,6 +97,13 @@ test suite runs offline against an ephemeral-port server and a temp-file store.
 
 Full architecture document → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
+### Design decisions
+
+- **Zero dependencies** — Node's built-in `http` server, `node:test` runner, JSON-file store. No Express, no test framework, no database driver. The entire app fits in 6 files and runs with `npm start` alone.
+- **Seeded deterministic generation** — same input text + same seed → same quiz every time. Makes tests reproducible and lets teachers regenerate a quiz with the same questions.
+- **Plain HTML/CSS/JS frontend** — no React/Vue/build step. The frontend is served by the same Node process; a single `app.js` handles routing, API calls and DOM updates.
+- **JSON-file store** — `data/quizzes.json` persists across restarts. No database setup needed; just delete the file to reset.
+
 <h3 align="center">Built with Euron Code</h3>
 
 <p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
